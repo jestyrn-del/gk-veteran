@@ -503,9 +503,10 @@ dialog::backdrop {
 .faq button img {
   border: 1px solid;
   border-radius: 50%;
-  padding: 10px;
+  padding: 7px;
   flex: none;
   width: 40px;
+  height: 40px;
 }
 .faq button[aria-pressed='true'] img {
   background: var(--blue);
