@@ -507,9 +507,10 @@ dialog::backdrop {
   flex: none;
   width: 40px;
   height: 40px;
+  transform: rotate(90deg);
 }
 .faq button[aria-pressed='true'] img {
-  background: var(--blue);
+  transform: rotate(135deg);
 }
 .faq article {
   font-size: 25px;

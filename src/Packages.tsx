@@ -132,11 +132,7 @@ export default function Packages() {
           ))}
         </aside>
       )}
-      <Gallery
-        key={selection.label}
-        images={selection.images}
-        label={selection.label}
-      />
+      <Gallery key={selection.label} images={selection.images} label={selection.label}/>
       <dialog ref={contacts} className="contact" aria-label="Связаться с нами">
         <button aria-label="Закрыть" onClick={() => contacts.current?.close()}>
           <img src="/close.svg" alt="" />

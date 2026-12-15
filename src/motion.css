@@ -190,9 +190,7 @@
   }
   .button,
   .faq button img {
-    transition:
-      background 0.25s,
-      color 0.25s;
+    transition: 0.25s ease;
   }
   .gallery > button img {
     transition: transform 0.4s;
