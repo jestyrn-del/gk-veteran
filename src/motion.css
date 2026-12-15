@@ -54,37 +54,55 @@
       animation: enter 0.65s 0.35s backwards;
     }
     .tile {
-      animation: enter 1s 1.45s backwards;
+      animation: enter 1s 1.65s backwards;
     }
     .scope {
       --from-x: -200px;
-      animation: enter 1.2s 1.25s backwards;
+      animation: enter 1.2s 1.55s backwards;
     }
     .outline {
       --from-x: 300px;
-      animation: enter 2s 0.95s backwards;
+      animation: enter 2s 1.65s backwards;
     }
     h1 {
       --from-y: 100px;
-      animation: enter 1.5s 2s backwards;
+      animation: enter 1.5s 2.55s backwards;
     }
     .slogan strong {
       --from-y: 20px;
-      animation: enter 1.8s 2s backwards;
+      animation: enter 1.8s 2.55s backwards;
     }
     .slogan a {
       --from-y: 40px;
-      animation: enter 1.5s 1.8s backwards;
+      animation: enter 1.5s 1.85s backwards;
     }
     .prototype span {
       display: block;
       --from-y: 40px;
-      animation: enter 1.2s 1.8s backwards;
+      animation: enter 1.2s 2.05s backwards;
     }
     .specialties:before {
       --from-x: -80px;
-      animation: enter 2s 1.4s backwards;
+      animation: enter 2s 1.85s backwards;
     }
+  }
+  :root {
+    --entrance-curve: cubic-bezier(0.19, 1, 0.22, 1);
+  }
+  .hero :is(.tile, .outline, h1, .slogan strong, .slogan a, .prototype span),
+  .hero .specialties:before {
+    animation-timing-function: var(--entrance-curve);
+  }
+  .reveal-pending:not(.expertise > div, :focus-within),
+  .expertise > .reveal-pending::before,
+  .expertise > .reveal-pending::after {
+    opacity: 0;
+  }
+  .reveal-active:not(.expertise > div),
+  .expertise > .reveal-active::before,
+  .expertise > .reveal-active::after {
+    animation: enter var(--duration, 1s) var(--entrance-curve) var(--delay, 0s)
+      backwards;
   }
   .hero :focus-visible,
   .hero :has(:focus-visible),
@@ -94,16 +112,10 @@
     animation-duration: 0s;
     animation-delay: 0s;
   }
-  .reveal-pending:not(:focus-within) {
-    opacity: 0;
-  }
-  .reveal-active {
-    animation: enter var(--duration, 1s) var(--delay, 0s) backwards;
-  }
   h2 {
     --from-y: 50px;
   }
-  .expertise > * {
+  .expertise > div {
     --from-y: 100px;
     --delay: 0.2s;
   }
@@ -113,11 +125,14 @@
   .expertise .analytics {
     --delay: 0.9s;
   }
-  .expertise .button {
-    --from-y: 0px;
+  .team-link .button {
     --from-scale: 0.25;
     --delay: 0.6s;
     --duration: 1.2s;
+  }
+  .metrics span,
+  .approach article span {
+    display: block;
   }
   .metrics > div,
   .approach article {
@@ -185,14 +200,22 @@
   .gallery > button:hover img {
     transform: scale(1.04);
   }
-  @media (max-width: 800px) {
+  .team article {
+    --duration: 0.5s;
+  }
+  @media (min-width: 768px) {
+    .team article:nth-child(even),
+    .gallery > button:nth-child(3n + 2) {
+      --delay: 0.16s;
+    }
+    .gallery > button:nth-child(3n + 3) {
+      --delay: 0.32s;
+    }
+  }
+  @media (max-width: 767px) {
     .hero .intro-counter {
       bottom: 2%;
       font-size: 7vw;
-    }
-    .reveal-active {
-      --delay: 0.1s;
-      --duration: 0.7s;
     }
   }
 }

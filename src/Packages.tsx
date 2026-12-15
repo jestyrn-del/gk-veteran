@@ -105,7 +105,7 @@ export default function Packages() {
           ))}
         </div>
       )}
-      <div className="plans" key={selection.label}>
+      <div className="plans" key={`plans-${selection.label}`}>
         {selection.plans.map(({ name, price, features }) => (
           <article key={name} className="marked">
             <h3>

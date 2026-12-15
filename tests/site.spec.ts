@@ -114,7 +114,7 @@ test('Анимации первого экрана и появление бло�
   await expect(title).toHaveCSS('animation-name', 'enter')
   await expect(page.locator('.intro-counter span')).toHaveCount(3)
   await expect(title).toHaveCSS('opacity', '1', { timeout: 6000 })
-  const card = page.locator('.metrics > div').first()
+  const card = page.locator('.metrics strong').first()
   await expect(card).toHaveCSS('opacity', '0')
   await card.scrollIntoViewIfNeeded()
   await expect(card).toHaveCSS('opacity', '1')
@@ -123,4 +123,34 @@ test('Анимации первого экрана и появление бло�
   await expect(title).toHaveCSS('animation-name', 'none')
   await expect(page.locator('.intro-counter')).toBeHidden()
   await expect(card).toHaveCSS('opacity', '1')
+})
+
+test('О компании — логотип и описание видны до появления карточек', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 800 })
+  await page.goto('/')
+  const intro = page.locator('#about .intro')
+  await expect(intro).toHaveText(/^Это команда опытных разработчиков/)
+  await expect(intro).toHaveCSS('font-size', '18px')
+  await expect(page.locator('.company-logo')).toHaveCSS('opacity', '1')
+  const arrow = page.locator('.team-link img')
+  await expect(arrow).toHaveCSS('width', '48px')
+  await expect(arrow).toHaveCSS('opacity', '1')
+  const button = page.locator('.team-link .button')
+  await expect(button).toHaveCSS('width', '178px')
+  await expect(button).toHaveCSS('height', '35px')
+  await page.evaluate(() => window.scrollTo({ top: 310, behavior: 'instant' }))
+  await expect(page.locator('.mobile-design')).toHaveClass(/reveal-active/)
+  await expect(page.locator('.mobile-design span')).toHaveClass(
+    /reveal-pending/,
+  )
+  await expect(button).toHaveCSS('animation-delay', '0.6s')
+  await expect(button).toHaveCSS(
+    'animation-timing-function',
+    'cubic-bezier(0.19, 1, 0.22, 1)',
+  )
+  await page.setViewportSize({ width: 390, height: 800 })
+  await expect(intro).toHaveCSS('font-size', '12px')
+  await expect(button).toHaveCSS('height', '40px')
 })

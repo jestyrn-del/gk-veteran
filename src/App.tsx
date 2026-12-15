@@ -10,6 +10,8 @@ import {
   team,
 } from './content'
 import { useReveal } from './useReveal'
+import './hero.css'
+import './about.css'
 import './motion.css'
 import Packages from './Packages'
 
@@ -59,12 +61,12 @@ function Hero() {
         </div>
         <div className="tile spacer" />
         <div className="tile prototype">
-          <span>Подготовка прототипа одной страницы за 5 рабочих дней</span>
+          <span>Подготовка прототипа одной страницы за 5 рабочих дней</span>
         </div>
         <div className="tile specialties">
           Интерфейсы
           <br />
-          Интеграции с 1С<p>Сайты и интернет-магазины</p>
+          Интеграции с 1С<p>Сайты и интернет‑магазины</p>
         </div>
       </div>
     </div>
@@ -74,23 +76,34 @@ function Hero() {
 function About() {
   return (
     <section className="container" id="about">
-      <h2>
+      <h2 className="company-logo">
         <img className="wordmark" src="/wordmark.svg" alt="V’Design" />
       </h2>
       <p className="intro">{introduction}</p>
       <div className="expertise">
-        <div className="mobile-design marked">
-          Дизайн мобильных приложений + сопровождение и контроль реализации
+        <div className="mobile-design">
+          <span>
+            Дизайн мобильных приложений + сопровождение и контроль реализации
+          </span>
         </div>
-        <div>Интернет-магазины и корпоративные сайты</div>
-        <div>Лендинги и сайты-визитки</div>
-        <a className="button" href="#team">
+        <div className="web-design">
+          <span>Интернет-магазины и корпоративные сайты</span>
+        </div>
+        <div className="landing-design">
+          <span>
+            Лендинги
+            <br />и сайты-визитки
+          </span>
+        </div>
+        <a className="team-link" href="#team">
           <img src="/arrow.svg" alt="" />
-          больше о команде
+          <span className="button">больше о команде</span>
         </a>
         <div className="analytics">
-          <img src="/ai.svg" alt="" />
-          <small>Применяем ИИ только там, где он экономит время и деньги</small>
+          <div className="ai-badge">
+            <img src="/ai.svg" alt="" />
+          </div>
+          <small>Применяем ИИ только там, где он экономит время и деньги</small>
           <span>Аналитика, дизайн, разработка под ключ</span>
         </div>
       </div>
@@ -110,7 +123,7 @@ function About() {
               )}
             </strong>
             <img src="/measure.svg" alt="" />
-            {label}
+            <span>{label}</span>
           </div>
         ))}
       </div>
@@ -201,7 +214,7 @@ function Approach() {
             <article key={title}>
               <strong>{title}</strong>
               <img src="/scale.svg" alt="" />
-              {text}
+              <span>{text}</span>
             </article>
           ))}
         </div>
@@ -274,7 +287,17 @@ function Footer() {
 
 export default function App() {
   const main = useReveal<HTMLElement>(
-    'h2, .expertise > *, .metrics > div, .capabilities > *, .services > *, .team article, .approach article',
+    [
+      'h2:not(.company-logo)',
+      '.expertise > div',
+      '.expertise > div > *',
+      '.team-link .button',
+      '.metrics > div > *',
+      '.capabilities > *',
+      '.services > *',
+      '.team article',
+      '.approach article > *',
+    ].join(', '),
   )
   return (
     <>
