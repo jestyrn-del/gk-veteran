@@ -1,122 +1,277 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import {
+  capabilities,
+  introduction,
+  maxUrl,
+  principles,
+  questions,
+  research,
+  services,
+  team,
+} from './content'
+import Packages from './Packages'
 
-function App() {
-  const [count, setCount] = useState(0)
-
+function Hero() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className="hero">
+      <header className="container">
+        <img src="/logo.svg" alt="V’Design" />
+        <nav aria-label="Основное меню">
+          <a href="#about">о компании</a>
+          <a href="#cases">кейсы</a>
+          <a href="#packages">услуги</a>
+          <a href="#contacts">контакты</a>
+        </nav>
+      </header>
+      <div className="hero-grid container">
+        <h1>
+          Сайт
+          <br />
+          под ключ
+        </h1>
+        <div className="tile blank" />
+        <div className="tile marked" />
+        <img className="outline" src="/outline.svg" alt="" />
+        <div className="tile scope">
+          От лендинга
+          <br />
+          до крупной
+          <br />
+          платформы
+          <img src="/horizontal.svg" alt="" />
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
+        <div className="tile slogan marked">
+          <strong>
+            По вашим
+            <br />
+            правилам
+          </strong>
+          <a className="button" href="#packages">
+            обсудить проект
+          </a>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+        <div className="tile spacer" />
+        <div className="tile prototype">
+          Подготовка прототипа одной страницы за 5 рабочих дней
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
+        <div className="tile specialties">
+          Интерфейсы
+          <br />
+          Интеграции с 1С<p>Сайты и интернет-магазины</p>
         </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      </div>
+    </div>
   )
 }
 
-export default App
+function About() {
+  return (
+    <section className="container" id="about">
+      <h2>
+        <img className="wordmark" src="/wordmark.svg" alt="V’Design" />
+      </h2>
+      <p className="intro">{introduction}</p>
+      <div className="expertise">
+        <div className="mobile-design marked">
+          Дизайн мобильных приложений + сопровождение и контроль реализации
+        </div>
+        <div>Интернет-магазины и корпоративные сайты</div>
+        <div>Лендинги и сайты-визитки</div>
+        <a className="button" href="#team">
+          больше о команде
+        </a>
+        <div className="analytics">
+          <img src="/ai.svg" alt="" />
+          <small>Применяем ИИ только там, где он экономит время и деньги</small>
+          <span>Аналитика, дизайн, разработка под ключ</span>
+        </div>
+      </div>
+      <div className="metrics">
+        {[
+          ['10+', 'постоянных партнёров'],
+          ['100%', 'погружения в каждый проект'],
+          ['1/1', 'индивидуальный подход к каждому клиенту'],
+          ['<5>', 'фиксированные сроки и прозрачная стоимость'],
+        ].map(([value, label]) => (
+          <div key={value}>
+            <strong>{value}</strong>
+            <img src="/measure.svg" alt="" />
+            {label}
+          </div>
+        ))}
+      </div>
+      <h2>Ключевые компетенции</h2>
+      <div className="capabilities">
+        {capabilities.map((item) => (
+          <div key={item} className="marked">
+            {item}
+          </div>
+        ))}
+        <a href="#packages">
+          Обсудить проект
+          <img src="/forward.svg" alt="" />
+        </a>
+      </div>
+    </section>
+  )
+}
+
+function Services() {
+  return (
+    <section className="dark">
+      <div className="container">
+        <h2>Наши услуги</h2>
+        <div className="services">
+          {services.map(({ title, description }) => (
+            <article key={title}>
+              <h3>{title}</h3>
+              {description.map((item) => (
+                <p key={item}>• {item}</p>
+              ))}
+              <a href="#packages" className="button">
+                обсудить проект
+              </a>
+            </article>
+          ))}
+          <div className="decoration marked">
+            <img src="/chart.svg" alt="" />
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Team() {
+  return (
+    <section id="team" className="container">
+      <img className="monogram" src="/monogram.svg" alt="" />
+      <h2>Наша команда</h2>
+      <p className="intro">
+        Профессионалы с экспертизой в своей области и дополнительными
+        компетенциями. Команда работает с полным циклом разработки — от анализа
+        до готового продукта.
+      </p>
+      <div className="team">
+        {team.map(({ name, role, bio, portrait, portfolio }) => (
+          <article key={name}>
+            {portrait && <img loading="lazy" src={portrait} alt="" />}
+            <div>
+              <h3>{name}</h3>
+              <em>{role}</em>
+              <p>{bio}</p>
+              {portfolio && <a href={portfolio}>портфолио</a>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function Approach() {
+  return (
+    <section className="dark">
+      <div className="container approach">
+        <h2>Воплотите ваш проект в жизнь</h2>
+        <div>
+          {research.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+        </div>
+        <div>
+          {principles.map(({ title, text }) => (
+            <article key={title}>
+              <strong>{title}</strong>
+              <img src="/measure.svg" alt="" />
+              {text}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Faq() {
+  const [selected, select] = useState(0)
+  return (
+    <section className="dark">
+      <div className="container faq">
+        <div className="marked">
+          <h2>FAQ</h2>
+          {questions.map(({ question }, index) => (
+            <button
+              key={question}
+              aria-pressed={selected === index}
+              onClick={() => select(index)}
+            >
+              <img src="/arrow.svg" alt="" />
+              {question}
+            </button>
+          ))}
+        </div>
+        <article className="marked" aria-live="polite">
+          <h3>{questions[selected].question}</h3>
+          <p>{questions[selected].answer}</p>
+        </article>
+      </div>
+    </section>
+  )
+}
+
+function Footer() {
+  return (
+    <footer id="contacts" className="dark">
+      <div className="container">
+        <div>
+          <h3>ООО «Ветеран. Цифровые решения»</h3>
+          <p>
+            344045, Ростовская область, г. Ростов-на-Дону, ул. Миронова, д. 2д
+          </p>
+          ОГРН 1056163019131
+          <br />
+          ИНН 6163073630
+        </div>
+        <address>
+          <h3>Контакты</h3>
+          <a href="mailto:vv@gk-veteran.ru">
+            <img src="/footer-email.svg" alt="" />
+            vv@gk-veteran.ru
+          </a>
+          <a href="tel:+79198993508">
+            <img src="/footer-phone.svg" alt="" />
+            +7 (919) 899-35-08 · Валерия
+          </a>
+          <a href="https://t.me/va_met">Telegram</a> · <a href={maxUrl}>MAX</a>
+        </address>
+        <small>
+          Сайт не является публичной офертой и носит информационный характер
+        </small>
+      </div>
+    </footer>
+  )
+}
+
+export default function App() {
+  return (
+    <>
+      <Hero />
+      <main>
+        <About />
+        <Services />
+        <Team />
+        <Approach />
+        <Packages />
+        <section id="blog" hidden>
+          <h2>Блог</h2>
+        </section>
+        <section id="vacancies" hidden>
+          <h2>Вакансии</h2>
+        </section>
+        <Faq />
+      </main>
+      <Footer />
+    </>
+  )
+}
