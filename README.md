@@ -1,32 +1,42 @@
-# React + TypeScript + Vite
+# ГК-Ветеран
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Сайт на React, TypeScript и Vite. Для разработки подойдёт Node.js 24 LTS.
 
-Currently, two official plugins are available:
+## Локальный запуск
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm ci
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+После изменения зависимостей остановите Vite и повторите обе команды. Шрифты Inter и лицензия хранятся в `public/fonts`.
+
+## Проверка
+
+```sh
+npm run lint
+npm audit
+npx playwright install chromium
+npm test
+```
+
+Тесты собирают сайт и запускают его на порту 4173. Они проверяют шрифты, якоря, тарифы, галерею, диалог связи и FAQ при ширине 390 и 1440 пикселей. Для проверки сервера разработки задайте переменную окружения `TEST_DEV=1`. Переменная `CHROMIUM_PATH` позволяет указать путь к установленному Chromium.
+
+## Контент
+
+- `src/content.ts` содержит данные команды, услуг и FAQ.
+- `src/catalog.ts` содержит тарифы и пути к оригиналам работ в `public`. Для каждой работы нужна миниатюра WebP в `public/previews` с таким же именем без исходного расширения. Например, для `web-1.jpg` используется `previews/web-1.webp`.
+- Секции блога и вакансий в `src/App.tsx` скрыты до заполнения.
+
+## Публикация
+
+Выполните `npm run build` и разместите содержимое `dist` в корне сайта. Для локальной проверки сборки выполните `npm run preview`.
+
+На хостинге включите HTTPS и сжатие Brotli или gzip для текстовых файлов. Для версионированных ресурсов в `/assets/` подходит длительное кэширование с `immutable`. Для HTML и файлов с постоянными именами разрешите повторную проверку актуальности.
+
+Рекомендуемые заголовки для статической сборки, если сайт не встраивается в чужие страницы и все ресурсы обслуживаются с того же домена
+
+```http
+Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'
+X-Content-Type-Options: nosniff
+```

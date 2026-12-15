@@ -5,7 +5,7 @@ export const team = [
     bio: 'Разработка сложных интерфейсов с упором на задачи бизнеса и пользователя, разработка сайтов на Tilda с кастомизацией и анимациями, настройка SEO, разработка фирстиля. Опыт в проектах от простых одностраничников до высоконагруженных и фиджитал продуктов.',
     portrait: '/prokina.png',
     portfolio:
-      'https://vk.com/away.php?to=https%3A%2F%2Fbuildin.cc%2Fshare%2F31c2deea-ad5d-498f-be57-d6610f7dbd54%3Fcode%3D1WPGLB&utf=1',
+      'https://buildin.cc/share/31c2deea-ad5d-498f-be57-d6610f7dbd54?code=1WPGLB',
   },
   {
     name: 'Шипилова Валерия',

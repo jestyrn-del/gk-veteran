@@ -11,9 +11,13 @@ const channels = [
 
 function Gallery({ images, label }: { images: string[]; label: string }) {
   const viewer = useRef<HTMLDialogElement>(null)
-  const [active, setActive] = useState(0)
+  const [active, setActive] = useState<number | null>(null)
   function move(step: number) {
-    setActive((current) => (current + step + images.length) % images.length)
+    setActive((current) =>
+      current === null
+        ? null
+        : (current + step + images.length) % images.length,
+    )
   }
   return (
     <div id="cases" className="gallery">
@@ -26,7 +30,7 @@ function Gallery({ images, label }: { images: string[]; label: string }) {
           }}
         >
           <img
-            src={src}
+            src={'/previews' + src.replace(/\.[^.]+$/, '.webp')}
             loading="lazy"
             alt={label + ' — проект ' + (index + 1)}
           />
@@ -34,13 +38,16 @@ function Gallery({ images, label }: { images: string[]; label: string }) {
       ))}
       <dialog
         ref={viewer}
+        onClose={() => setActive(null)}
         aria-label="Просмотр работ"
         onKeyDown={(event) => {
           if (event.key === 'ArrowRight') move(1)
           if (event.key === 'ArrowLeft') move(-1)
         }}
       >
-        <img src={images[active]} alt={label + ' — проект ' + (active + 1)} />
+        {active !== null && (
+          <img src={images[active]} alt={label + ' — проект ' + (active + 1)} />
+        )}
         <div>
           <button onClick={() => move(-1)}>← Назад</button>
           <button onClick={() => viewer.current?.close()}>Закрыть</button>
@@ -68,6 +75,7 @@ export default function Packages() {
             key={item.label}
             aria-pressed={item === category}
             onClick={() => {
+              if (item === category) return
               setCategory(item)
               choose(item.options[0])
             }}
