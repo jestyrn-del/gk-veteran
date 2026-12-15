@@ -28,7 +28,24 @@ npm test
 - `src/catalog.ts` содержит тарифы и пути к оригиналам работ в `public`. Для каждой работы нужна миниатюра WebP в `public/previews` с таким же именем без исходного расширения. Например, для `web-1.jpg` используется `previews/web-1.webp`.
 - Секции блога и вакансий в `src/App.tsx` скрыты до заполнения.
 
-## Публикация
+## GitHub Pages
+
+Один раз выберите **Settings → Pages → Build and deployment → Source → GitHub Actions**. Адрес проекта после первого успешного деплоя — [jestyrn-del.github.io/gk-veteran/](https://jestyrn-del.github.io/gk-veteran/).
+
+- При push в `codex` [GitHub Actions](.github/workflows/pages.yml) проверяет сборку без публикации.
+- При обновлении основной ветки `github`, в том числе после слияния, успешная сборка из `dist` публикуется на GitHub Pages.
+- Для повторного запуска после слияния откройте **Actions → GitHub Pages → Run workflow** и выберите ветку `github`.
+
+Чтобы проверить сайт локально по тому же пути, выполните после `npm ci`
+
+```sh
+npm run build:pages
+npm run preview -- --base=/gk-veteran/
+```
+
+Откройте `http://localhost:4173/gk-veteran/`. Для файлов из `public` в компонентах React используйте `assetUrl('logo.svg')`. В HTML и CSS Vite добавляет базовый путь автоматически.
+
+## Другой хостинг
 
 Выполните `npm run build` и разместите содержимое `dist` в корне сайта. Для локальной проверки сборки выполните `npm run preview`.
 
