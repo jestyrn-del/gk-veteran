@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:pages": "npm run build -- --base=/gk-veteran/",
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "playwright test"

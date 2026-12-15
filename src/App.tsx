@@ -1,3 +1,4 @@
+import { assetUrl } from './assetUrl'
 import { useState } from 'react'
 import {
   capabilities,
@@ -19,7 +20,7 @@ function Hero() {
   return (
     <div className="hero">
       <header className="container">
-        <img src="/logo.svg" alt="V’Design" />
+        <img src={assetUrl('logo.svg')} alt="V’Design" />
         <nav aria-label="Основное меню">
           <a href="#about">о компании</a>
           <a href="#cases">кейсы</a>
@@ -40,14 +41,14 @@ function Hero() {
         </h1>
         <div className="tile blank" />
         <div className="tile accent marked" />
-        <img className="outline" src="/outline.svg" alt="" />
+        <img className="outline" src={assetUrl('outline.svg')} alt="" />
         <div className="tile scope">
           От лендинга
           <br />
           до крупной
           <br />
           платформы
-          <img src="/horizontal.svg" alt="" />
+          <img src={assetUrl('horizontal.svg')} alt="" />
         </div>
         <div className="tile slogan marked">
           <strong>
@@ -77,7 +78,11 @@ function About() {
   return (
     <section className="container" id="about">
       <h2 className="company-logo">
-        <img className="wordmark" src="/wordmark.svg" alt="V’Design" />
+        <img
+          className="wordmark"
+          src={assetUrl('wordmark.svg')}
+          alt="V’Design"
+        />
       </h2>
       <p className="intro">{introduction}</p>
       <div className="expertise">
@@ -96,12 +101,12 @@ function About() {
           </span>
         </div>
         <a className="team-link" href="#team">
-          <img src="/arrow.svg" alt="" />
+          <img src={assetUrl('arrow.svg')} alt="" />
           <span className="button">больше о команде</span>
         </a>
         <div className="analytics">
           <div className="ai-badge">
-            <img src="/ai.svg" alt="" />
+            <img src={assetUrl('ai.svg')} alt="" />
           </div>
           <small>Применяем ИИ только там, где он экономит время и деньги</small>
           <span>Аналитика, дизайн, разработка под ключ</span>
@@ -117,12 +122,16 @@ function About() {
           <div key={value}>
             <strong>
               {value === '100%' ? (
-                <img className="percent" src="/percent.svg" alt="100%" />
+                <img
+                  className="percent"
+                  src={assetUrl('percent.svg')}
+                  alt="100%"
+                />
               ) : (
                 value
               )}
             </strong>
-            <img src="/measure.svg" alt="" />
+            <img src={assetUrl('measure.svg')} alt="" />
             <span>{label}</span>
           </div>
         ))}
@@ -136,7 +145,7 @@ function About() {
         ))}
         <a href="#packages">
           Обсудить проект
-          <img src="/forward.svg" alt="" />
+          <img src={assetUrl('forward.svg')} alt="" />
         </a>
       </div>
     </section>
@@ -150,7 +159,7 @@ function Services() {
         <h2>Наши услуги</h2>
         <div className="services">
           <div className="service-accent marked" aria-hidden="true">
-            <img src="/service-line.svg" alt="" />
+            <img src={assetUrl('service-line.svg')} alt="" />
           </div>
           {services.map(({ title, description }) => (
             <article key={title}>
@@ -164,7 +173,7 @@ function Services() {
             </article>
           ))}
           <div className="decoration marked">
-            <img src="/chart.svg" alt="" />
+            <img src={assetUrl('chart.svg')} alt="" />
           </div>
         </div>
       </div>
@@ -175,7 +184,7 @@ function Services() {
 function Team() {
   return (
     <section id="team" className="container">
-      <img className="monogram" src="/monogram.svg" alt="" />
+      <img className="monogram" src={assetUrl('monogram.svg')} alt="" />
       <h2>Наша команда</h2>
       <p className="intro">
         Профессионалы с экспертизой в своей области и дополнительными
@@ -185,7 +194,7 @@ function Team() {
       <div className="team">
         {team.map(({ name, role, bio, portrait, portfolio }) => (
           <article key={name}>
-            {portrait && <img loading="lazy" src={portrait} alt="" />}
+            {portrait && <img loading="lazy" src={assetUrl(portrait)} alt="" />}
             <div>
               <h3>{name}</h3>
               <em>{role}</em>
@@ -213,7 +222,7 @@ function Approach() {
           {principles.map(({ title, text }) => (
             <article key={title}>
               <strong>{title}</strong>
-              <img src="/scale.svg" alt="" />
+              <img src={assetUrl('scale.svg')} alt="" />
               <span>{text}</span>
             </article>
           ))}
@@ -236,7 +245,7 @@ function Faq() {
               aria-pressed={selected === index}
               onClick={() => select(index)}
             >
-              <img src="/arrow.svg" alt="" />
+              <img src={assetUrl('arrow.svg')} alt="" />
               {question}
             </button>
           ))}
@@ -268,11 +277,11 @@ function Footer() {
         <address>
           <h3>Контакты</h3>
           <a href="mailto:vv@gk-veteran.ru">
-            <img src="/footer-email.svg" alt="" />
+            <img src={assetUrl('footer-email.svg')} alt="" />
             vv@gk-veteran.ru
           </a>
           <a href="tel:+79198993508">
-            <img src="/footer-phone.svg" alt="" />
+            <img src={assetUrl('footer-phone.svg')} alt="" />
             +7 (919) 899-35-08 · Валерия
           </a>
           <a href="https://t.me/va_met">Telegram</a> · <a href={maxUrl}>MAX</a>

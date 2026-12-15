@@ -1,3 +1,4 @@
+import { assetUrl } from './assetUrl'
 import { useReveal } from './useReveal'
 import { useRef, useState } from 'react'
 import { categories } from './catalog'
@@ -32,7 +33,7 @@ function Gallery({ images, label }: { images: string[]; label: string }) {
           }}
         >
           <img
-            src={'/previews' + src.replace(/\.[^.]+$/, '.webp')}
+            src={assetUrl('previews' + src.replace(/\.[^.]+$/, '.webp'))}
             loading="lazy"
             alt={label + ' — проект ' + (index + 1)}
           />
@@ -48,17 +49,20 @@ function Gallery({ images, label }: { images: string[]; label: string }) {
         }}
       >
         {active !== null && (
-          <img src={images[active]} alt={label + ' — проект ' + (active + 1)} />
+          <img
+            src={assetUrl(images[active])}
+            alt={label + ' — проект ' + (active + 1)}
+          />
         )}
         <div>
           <button onClick={() => move(-1)}>
-            <img className="previous" src="/next.svg" alt="" />
+            <img className="previous" src={assetUrl('next.svg')} alt="" />
             Назад
           </button>
           <button onClick={() => viewer.current?.close()}>Закрыть</button>
           <button onClick={() => move(1)}>
             Далее
-            <img src="/next.svg" alt="" />
+            <img src={assetUrl('next.svg')} alt="" />
           </button>
         </div>
       </dialog>
@@ -135,13 +139,13 @@ export default function Packages() {
       <Gallery key={selection.label} images={selection.images} label={selection.label}/>
       <dialog ref={contacts} className="contact" aria-label="Связаться с нами">
         <button aria-label="Закрыть" onClick={() => contacts.current?.close()}>
-          <img src="/close.svg" alt="" />
+          <img src={assetUrl('close.svg')} alt="" />
         </button>
         <h2>Свяжитесь с нами</h2>Любым удобным способом
         <div>
           {channels.map(([icon, name, url]) => (
             <a href={url} key={icon}>
-              <img src={'/' + icon + '.svg'} alt={name} />
+              <img src={assetUrl(icon + '.svg')} alt={name} />
             </a>
           ))}
         </div>
