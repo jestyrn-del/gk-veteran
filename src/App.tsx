@@ -9,6 +9,8 @@ import {
   services,
   team,
 } from './content'
+import { useReveal } from './useReveal'
+import './motion.css'
 import Packages from './Packages'
 
 function Hero() {
@@ -23,6 +25,11 @@ function Hero() {
           <a href="#contacts">контакты</a>
         </nav>
       </header>
+      <div className="intro-counter" aria-hidden="true">
+        <span>01</span>
+        <span>02</span>
+        <span>03</span>
+      </div>
       <div className="hero-grid container">
         <h1>
           Сайт
@@ -30,7 +37,7 @@ function Hero() {
           под ключ
         </h1>
         <div className="tile blank" />
-        <div className="tile marked" />
+        <div className="tile accent marked" />
         <img className="outline" src="/outline.svg" alt="" />
         <div className="tile scope">
           От лендинга
@@ -52,7 +59,7 @@ function Hero() {
         </div>
         <div className="tile spacer" />
         <div className="tile prototype">
-          Подготовка прототипа одной страницы за 5 рабочих дней
+          <span>Подготовка прототипа одной страницы за 5 рабочих дней</span>
         </div>
         <div className="tile specialties">
           Интерфейсы
@@ -78,6 +85,7 @@ function About() {
         <div>Интернет-магазины и корпоративные сайты</div>
         <div>Лендинги и сайты-визитки</div>
         <a className="button" href="#team">
+          <img src="/arrow.svg" alt="" />
           больше о команде
         </a>
         <div className="analytics">
@@ -94,7 +102,13 @@ function About() {
           ['<5>', 'фиксированные сроки и прозрачная стоимость'],
         ].map(([value, label]) => (
           <div key={value}>
-            <strong>{value}</strong>
+            <strong>
+              {value === '100%' ? (
+                <img className="percent" src="/percent.svg" alt="100%" />
+              ) : (
+                value
+              )}
+            </strong>
             <img src="/measure.svg" alt="" />
             {label}
           </div>
@@ -122,11 +136,14 @@ function Services() {
       <div className="container">
         <h2>Наши услуги</h2>
         <div className="services">
+          <div className="service-accent marked" aria-hidden="true">
+            <img src="/service-line.svg" alt="" />
+          </div>
           {services.map(({ title, description }) => (
             <article key={title}>
               <h3>{title}</h3>
               {description.map((item) => (
-                <p key={item}>• {item}</p>
+                <p key={item}>{item}</p>
               ))}
               <a href="#packages" className="button">
                 обсудить проект
@@ -183,7 +200,7 @@ function Approach() {
           {principles.map(({ title, text }) => (
             <article key={title}>
               <strong>{title}</strong>
-              <img src="/measure.svg" alt="" />
+              <img src="/scale.svg" alt="" />
               {text}
             </article>
           ))}
@@ -212,8 +229,10 @@ function Faq() {
           ))}
         </div>
         <article className="marked" aria-live="polite">
-          <h3>{questions[selected].question}</h3>
-          <p>{questions[selected].answer}</p>
+          <div key={selected} className="answer">
+            <h3>{questions[selected].question}</h3>
+            <p>{questions[selected].answer}</p>
+          </div>
         </article>
       </div>
     </section>
@@ -254,10 +273,13 @@ function Footer() {
 }
 
 export default function App() {
+  const main = useReveal<HTMLElement>(
+    'h2, .expertise > *, .metrics > div, .capabilities > *, .services > *, .team article, .approach article',
+  )
   return (
     <>
       <Hero />
-      <main>
+      <main ref={main}>
         <About />
         <Services />
         <Team />

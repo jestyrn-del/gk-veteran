@@ -1,3 +1,4 @@
+import { useReveal } from './useReveal'
 import { useRef, useState } from 'react'
 import { categories } from './catalog'
 import { maxUrl } from './content'
@@ -10,6 +11,7 @@ const channels = [
 ]
 
 function Gallery({ images, label }: { images: string[]; label: string }) {
+  const gallery = useReveal<HTMLDivElement>(':scope > button')
   const viewer = useRef<HTMLDialogElement>(null)
   const [active, setActive] = useState<number | null>(null)
   function move(step: number) {
@@ -20,7 +22,7 @@ function Gallery({ images, label }: { images: string[]; label: string }) {
     )
   }
   return (
-    <div id="cases" className="gallery">
+    <div ref={gallery} id="cases" className="gallery">
       {images.map((src, index) => (
         <button
           key={src}
@@ -49,9 +51,15 @@ function Gallery({ images, label }: { images: string[]; label: string }) {
           <img src={images[active]} alt={label + ' — проект ' + (active + 1)} />
         )}
         <div>
-          <button onClick={() => move(-1)}>← Назад</button>
+          <button onClick={() => move(-1)}>
+            <img className="previous" src="/next.svg" alt="" />
+            Назад
+          </button>
           <button onClick={() => viewer.current?.close()}>Закрыть</button>
-          <button onClick={() => move(1)}>Далее →</button>
+          <button onClick={() => move(1)}>
+            Далее
+            <img src="/next.svg" alt="" />
+          </button>
         </div>
       </dialog>
     </div>
@@ -97,7 +105,7 @@ export default function Packages() {
           ))}
         </div>
       )}
-      <div className="plans">
+      <div className="plans" key={selection.label}>
         {selection.plans.map(({ name, price, features }) => (
           <article key={name} className="marked">
             <h3>
@@ -131,7 +139,7 @@ export default function Packages() {
       />
       <dialog ref={contacts} className="contact" aria-label="Связаться с нами">
         <button aria-label="Закрыть" onClick={() => contacts.current?.close()}>
-          ×
+          <img src="/close.svg" alt="" />
         </button>
         <h2>Свяжитесь с нами</h2>Любым удобным способом
         <div>
