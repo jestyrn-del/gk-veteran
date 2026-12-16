@@ -35,7 +35,7 @@ for (const width of [390, 1440]) {
         ).every((link) => document.querySelector(link.hash)),
       ),
     ).toBeTruthy()
-    await expect(page.locator('.gallery dialog > img')).toHaveCount(0)
+    await expect(page.locator('.gallery dialog img')).toHaveCount(0)
     for (const [label, count] of [
       ['Код', 13],
       ['Tilda', 13],
@@ -77,18 +77,15 @@ for (const width of [390, 1440]) {
       const viewer = page.getByRole('dialog', { name: 'Просмотр работ' })
       await expect(viewer).toBeVisible()
       await page.keyboard.press('ArrowLeft')
-      await expect(viewer.locator(':scope > img')).toHaveAttribute(
+      await expect(viewer.getByRole('img')).toHaveAttribute(
         'alt',
         new RegExp('проект ' + count + '$'),
       )
       await viewer
-        .locator(':scope > img')
+        .getByRole('img')
         .evaluate((image: HTMLImageElement) => image.decode())
       await page.keyboard.press('ArrowRight')
-      await expect(viewer.locator(':scope > img')).toHaveAttribute(
-        'alt',
-        /проект 1$/,
-      )
+      await expect(viewer.getByRole('img')).toHaveAttribute('alt', /проект 1$/)
       await page.keyboard.press('Escape')
       await expect(first).toBeFocused()
       await page.locator('.plans button').first().click()

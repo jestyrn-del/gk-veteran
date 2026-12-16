@@ -1,17 +1,65 @@
 const webProjects = [
-  '/web-1.jpg',
-  '/web-2.jpg',
-  '/web-3.jpg',
-  '/web-4.jpg',
-  '/web-5.png',
-  '/web-6.jpg',
-  '/web-7.jpeg',
-  '/web-8.jpg',
-  '/web-9.jpg',
-  '/web-10.jpg',
-  '/web-11.png',
-  '/web-12.png',
-  '/web-13.png',
+  {
+    src: '/web-1.jpg',
+    width: 1680,
+    height: 1030,
+    title: 'GYMYX Прокина Татьяна',
+    description:
+      'GYMYX — сеть студий для индивидуальных занятий в Москве. В рамках проекта было произведено обновление стиля, а также добавлены новые функции. Была создана адаптация для английского языка, обновлён UI-Kit, создана адаптация для версии приложения.',
+  },
+  {
+    src: '/web-2.jpg',
+    width: 1680,
+    height: 1260,
+    title: 'GYMYX Прокина Татьяна',
+  },
+  {
+    src: '/web-3.jpg',
+    width: 1680,
+    height: 887,
+    title: 'GYMYX Прокина Татьяна',
+  },
+  {
+    src: '/web-4.jpg',
+    width: 1680,
+    height: 926,
+    title: 'Valentin Yaremio Прокина Татьяна',
+    description:
+      'Московская ювелирная фабрика Интер-Час уже более 20 лет на ювелирном российском рынке. На современном итальянском оборудовании изготавливаются цепи и браслеты под маркой VALENTIN YAREMIO. Задачей было создание современного сайта на Tilda с каталогом цепей, возможностью заказать их и добавить позиции в избранное.',
+  },
+  {
+    src: '/web-5.png',
+    width: 1680,
+    height: 1111,
+    title: 'Valentin Yaremio Прокина Татьяна',
+  },
+  {
+    src: '/web-6.jpg',
+    width: 1680,
+    height: 961,
+    title: 'Fistra Agency Прокина Татьяна',
+    description:
+      'Fistra Agency — агентство, занимающееся разработкой стратегий, контента и фирменного стиля для брендов. Сайт Fistra Agency нуждался в ребрендинге. Сайт выполнен полностью с помощью Zero-блоков и внедрения кастомных механик при помощи CSS. Адаптирован вручную под все устройства. В рамках работы над проектом с дизайнером агентства полностью обновили фирстиль для Fistra Agency.',
+  },
+  {
+    src: '/web-7.jpeg',
+    width: 1680,
+    height: 1260,
+    title: 'Fistra Agency Прокина Татьяна',
+  },
+  {
+    src: '/web-8.jpg',
+    width: 1280,
+    height: 744,
+    title: 'FOOD LAB',
+    description:
+      'Приложение с целью помочь пользователям найти релевантные рецепты на основе трех вопросов',
+  },
+  { src: '/web-9.jpg', width: 1280, height: 684, title: 'FOOD LAB' },
+  { src: '/web-10.jpg', width: 1280, height: 718, title: 'FOOD LAB' },
+  { src: '/web-11.png', width: 1680, height: 1254 },
+  { src: '/web-12.png', width: 1645, height: 1226 },
+  { src: '/web-13.png', width: 1440, height: 920 },
 ]
 
 export const categories = [
@@ -197,7 +245,11 @@ export const categories = [
           },
         ],
         offer: [],
-        images: ['/identity-1.png', '/identity-2.png', '/identity-3.png'],
+        images: [
+          { src: '/identity-1.png', width: 1127, height: 637 },
+          { src: '/identity-2.png', width: 1143, height: 620 },
+          { src: '/identity-3.png', width: 1133, height: 628 },
+        ],
       },
       {
         label: 'Презентации',
@@ -242,10 +294,10 @@ export const categories = [
           'Индивидуальный дизайн слайда презентации — 500 ₽',
         ],
         images: [
-          '/slides-1.png',
-          '/slides-2.png',
-          '/slides-3.png',
-          '/slides-4.png',
+          { src: '/slides-1.png', width: 533, height: 624 },
+          { src: '/slides-2.png', width: 533, height: 618 },
+          { src: '/slides-3.png', width: 479, height: 559 },
+          { src: '/slides-4.png', width: 480, height: 561 },
         ],
       },
       {
@@ -283,7 +335,11 @@ export const categories = [
           },
         ],
         offer: [],
-        images: ['/social-1.png', '/social-2.png', '/social-3.png'],
+        images: [
+          { src: '/social-1.png', width: 973, height: 637 },
+          { src: '/social-2.png', width: 1319, height: 543 },
+          { src: '/social-3.png', width: 888, height: 593 },
+        ],
       },
     ],
   },
@@ -328,9 +384,9 @@ export const categories = [
         ],
         offer: [],
         images: [
-          '/marketplace-1.png',
-          '/marketplace-2.png',
-          '/marketplace-3.png',
+          { src: '/marketplace-1.png', width: 921, height: 636 },
+          { src: '/marketplace-2.png', width: 672, height: 598 },
+          { src: '/marketplace-3.png', width: 770, height: 871 },
         ],
       },
     ],

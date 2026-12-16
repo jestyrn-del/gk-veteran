@@ -122,8 +122,7 @@ main {
 }
 .capabilities a,
 .services article,
-.plans article,
-.gallery dialog div {
+.plans article {
   display: flex;
   justify-content: space-between;
 }
@@ -138,7 +137,6 @@ main {
 .services,
 .team,
 .plans,
-.gallery,
 .faq,
 footer .container {
   display: grid;
@@ -413,21 +411,6 @@ aside p:first-child {
   font-size: 1.5em;
   font-weight: 600;
 }
-.gallery {
-  grid-template-columns: repeat(3, 1fr);
-  margin-top: 4vw;
-}
-.gallery > button img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 2vw;
-}
-.gallery > button {
-  border-radius: min(2vw, 24px);
-  aspect-ratio: 1.65;
-  overflow: hidden;
-}
 dialog {
   background: var(--ink);
   color: white;
@@ -440,25 +423,6 @@ html:has(dialog[open]) {
 }
 dialog::backdrop {
   background: #000b;
-}
-.gallery dialog > img {
-  max-height: 76vh;
-  margin: auto;
-}
-.gallery dialog div {
-  padding-top: 16px;
-  gap: 20px;
-}
-.gallery dialog button {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.gallery dialog button img {
-  width: 20px;
-}
-.previous {
-  transform: rotate(180deg);
 }
 .contact {
   border: 0;
@@ -604,15 +568,13 @@ address a:nth-child(-n + 3) {
   .services,
   .team,
   .plans,
-  .gallery,
   .faq,
   footer .container {
     gap: 12px;
   }
   .metrics,
   .capabilities,
-  .services,
-  .gallery {
+  .services {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: auto;
   }
@@ -694,8 +656,7 @@ address a:nth-child(-n + 3) {
 }
 @media (max-width: 767px) {
   .team,
-  .plans,
-  .gallery {
+  .plans {
     grid-template-columns: 1fr;
   }
   .services {
@@ -757,9 +718,6 @@ address a:nth-child(-n + 3) {
     height: 90vw;
     object-position: center 25%;
   }
-  .gallery > button img {
-    border-radius: 16px;
-  }
   h2 {
     font-size: min(10.3vw, 40px);
     overflow-wrap: anywhere;
@@ -788,7 +746,7 @@ address a:nth-child(-n + 3) {
 }
 @media (min-width: 1920px) {
   #about,
-  #packages {
+  #packages > .container {
     margin-left: calc(50% - 860px);
   }
   .hero .container,
