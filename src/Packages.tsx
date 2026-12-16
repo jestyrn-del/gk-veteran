@@ -14,6 +14,7 @@ const channels = [
 export default function Packages() {
   const [category, setCategory] = useState(categories[0])
   const [selection, choose] = useState(category.options[0])
+  const { offer } = selection
   const contacts = useRef<HTMLDialogElement>(null)
   return (
     <section id="packages">
@@ -71,11 +72,20 @@ export default function Packages() {
             </article>
           ))}
         </div>
-        {selection.offer.length > 0 && (
-          <aside>
-            {selection.offer.map((text) => (
-              <p key={text}>{text}</p>
-            ))}
+        {Array.isArray(offer) ? (
+          offer.length > 0 && (
+            <aside className="landing-offer">
+              {offer.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
+            </aside>
+          )
+        ) : (
+          <aside className="presentation-offer marked">
+            <h3>{offer.title}</h3>
+            <p>{offer.description}</p>
+            <p>{offer.condition}</p>
+            <strong>{offer.price}</strong>
           </aside>
         )}
       </div>

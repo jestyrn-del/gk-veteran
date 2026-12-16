@@ -35,6 +35,13 @@ for (const width of [390, 1440]) {
         ).every((link) => document.querySelector(link.hash)),
       ),
     ).toBeTruthy()
+    const decorations = page.locator('.services .decoration')
+    await expect(decorations).toHaveCount(3)
+    for (const tile of await decorations.all()) await expect(tile).toBeVisible()
+    await expect(decorations.nth(1).locator('img')).toHaveAttribute(
+      'src',
+      /chart[.]svg$/,
+    )
     await expect(page.locator('.gallery dialog img')).toHaveCount(0)
     for (const [label, count] of [
       ['Код', 13],
@@ -48,6 +55,20 @@ for (const width of [390, 1440]) {
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBe(width)
+      if (label === 'Презентации') {
+        const offer = page.locator('.presentation-offer')
+        await expect(offer).toHaveCSS('background-color', 'rgb(32, 32, 32)')
+        await expect(offer.locator('strong')).toHaveCSS(
+          'font-size',
+          width === 390 ? '18px' : '25px',
+        )
+        const [first, second] = await offer
+          .locator('p')
+          .evaluateAll((items) =>
+            items.map((item) => item.getBoundingClientRect().top),
+          )
+        expect(first === second).toBe(width === 1440)
+      }
       const previews = page.locator('.gallery > button img')
       await expect(previews).toHaveCount(count)
       await previews.evaluateAll((images: HTMLImageElement[]) =>

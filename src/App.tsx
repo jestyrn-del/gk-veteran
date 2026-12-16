@@ -172,9 +172,14 @@ function Services() {
               </a>
             </article>
           ))}
-          <div className="decoration marked">
+          <div
+            className="decoration service-marker marked"
+            aria-hidden="true"
+          />
+          <div className="decoration service-chart" aria-hidden="true">
             <img src={assetUrl('chart.svg')} alt="" />
           </div>
+          <div className="decoration service-spacer" aria-hidden="true" />
         </div>
       </div>
     </section>
