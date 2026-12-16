@@ -69,6 +69,25 @@ for (const width of [390, 1440]) {
           )
         expect(first === second).toBe(width === 1440)
       }
+      // Check the actual line boxes, including emergency breaks in narrow cards.
+      const dangling = await page.locator('body').evaluate((body) => {
+        const words =
+          /(?<![\p{L}-])(?:в|во|к|ко|на|под|от|до|за|о|об|по|с|со|из|из‑за|для|у|при|без|после|над|и|а|или)\s+\S/giu
+        const nodes = document.createTreeWalker(body, NodeFilter.SHOW_TEXT)
+        const range = document.createRange()
+        const broken = []
+        while (nodes.nextNode()) {
+          const node = nodes.currentNode
+          for (const match of node.textContent!.matchAll(words)) {
+            range.setStart(node, match.index)
+            range.setEnd(node, match.index + match[0].length)
+            const lines = Array.from(range.getClientRects(), (rect) => rect.top)
+            if (new Set(lines).size > 1) broken.push(node.textContent)
+          }
+        }
+        return broken
+      })
+      expect(dangling).toEqual([])
       const previews = page.locator('.gallery > button img')
       await expect(previews).toHaveCount(count)
       await previews.evaluateAll((images: HTMLImageElement[]) =>

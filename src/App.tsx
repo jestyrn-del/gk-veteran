@@ -22,7 +22,7 @@ function Hero() {
       <header className="container">
         <img src={assetUrl('logo.svg')} alt="V’Design" />
         <nav aria-label="Основное меню">
-          <a href="#about">о компании</a>
+          <a href="#about">о компании</a>
           <a href="#cases">кейсы</a>
           <a href="#packages">услуги</a>
           <a href="#contacts">контакты</a>
@@ -37,22 +37,22 @@ function Hero() {
         <h1>
           Сайт
           <br />
-          под ключ
+          под ключ
         </h1>
         <div className="tile blank" />
         <div className="tile accent marked" />
         <img className="outline" src={assetUrl('outline.svg')} alt="" />
         <div className="tile scope">
-          От лендинга
+          От лендинга
           <br />
-          до крупной
+          до крупной
           <br />
           платформы
           <img src={assetUrl('horizontal.svg')} alt="" />
         </div>
         <div className="tile slogan marked">
           <strong>
-            По вашим
+            По вашим
             <br />
             правилам
           </strong>
@@ -67,7 +67,7 @@ function Hero() {
         <div className="tile specialties">
           Интерфейсы
           <br />
-          Интеграции с 1С<p>Сайты и интернет‑магазины</p>
+          Интеграции с 1С<p>Сайты и интернет‑магазины</p>
         </div>
       </div>
     </div>
@@ -92,32 +92,32 @@ function About() {
           </span>
         </div>
         <div className="web-design">
-          <span>Интернет-магазины и корпоративные сайты</span>
+          <span>Интернет-магазины и корпоративные сайты</span>
         </div>
         <div className="landing-design">
           <span>
             Лендинги
-            <br />и сайты-визитки
+            <br />и сайты-визитки
           </span>
         </div>
         <a className="team-link" href="#team">
           <img src={assetUrl('arrow.svg')} alt="" />
-          <span className="button">больше о команде</span>
+          <span className="button">больше о команде</span>
         </a>
         <div className="analytics">
           <div className="ai-badge">
             <img src={assetUrl('ai.svg')} alt="" />
           </div>
           <small>Применяем ИИ только там, где он экономит время и деньги</small>
-          <span>Аналитика, дизайн, разработка под ключ</span>
+          <span>Аналитика, дизайн, разработка под ключ</span>
         </div>
       </div>
       <div className="metrics">
         {[
           ['10+', 'постоянных партнёров'],
-          ['100%', 'погружения в каждый проект'],
-          ['1/1', 'индивидуальный подход к каждому клиенту'],
-          ['<5>', 'фиксированные сроки и прозрачная стоимость'],
+          ['100%', 'погружения в каждый проект'],
+          ['1/1', 'индивидуальный подход к каждому клиенту'],
+          ['<5>', 'фиксированные сроки и прозрачная стоимость'],
         ].map(([value, label]) => (
           <div key={value}>
             <strong>
@@ -192,9 +192,9 @@ function Team() {
       <img className="monogram" src={assetUrl('monogram.svg')} alt="" />
       <h2>Наша команда</h2>
       <p className="intro">
-        Профессионалы с экспертизой в своей области и дополнительными
-        компетенциями. Команда работает с полным циклом разработки — от анализа
-        до готового продукта.
+        Профессионалы с экспертизой в своей области и дополнительными
+        компетенциями. Команда работает с полным циклом разработки — от анализа
+        до готового продукта.
       </p>
       <div className="team">
         {team.map(({ name, role, bio, portrait, portfolio }) => (
@@ -217,7 +217,7 @@ function Approach() {
   return (
     <section className="dark">
       <div className="container approach">
-        <h2>Воплотите ваш проект в жизнь</h2>
+        <h2>Воплотите ваш проект в жизнь</h2>
         <div>
           {research.map((text) => (
             <p key={text}>{text}</p>
@@ -292,7 +292,7 @@ function Footer() {
           <a href="https://t.me/va_met">Telegram</a> · <a href={maxUrl}>MAX</a>
         </address>
         <small>
-          Сайт не является публичной офертой и носит информационный характер
+          Сайт не является публичной офертой и носит информационный характер
         </small>
       </div>
     </footer>

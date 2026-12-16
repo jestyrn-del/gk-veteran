@@ -419,7 +419,7 @@ li {
   margin-top: 20px;
 }
 .landing-offer p:first-child {
-  font-size: 1.5em;
+  font-size: clamp(20px, 6.5vw, 1.5em);
   font-weight: 600;
 }
 .presentation-offer {

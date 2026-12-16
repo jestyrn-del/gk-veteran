@@ -98,7 +98,7 @@ export default function Packages() {
         <button aria-label="Закрыть" onClick={() => contacts.current?.close()}>
           <img src={assetUrl('close.svg')} alt="" />
         </button>
-        <h2>Свяжитесь с нами</h2>Любым удобным способом
+        <h2>Свяжитесь с нами</h2>Любым удобным способом
         <div>
           {channels.map(([icon, name, url]) => (
             <a href={url} key={icon}>
